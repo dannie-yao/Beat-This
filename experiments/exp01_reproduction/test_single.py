@@ -33,7 +33,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = PROJECT_ROOT / "official" / "data"
 
 OUTPUT_DIR = (
-    PROJECT_ROOT / "results" / "predictions" / "single"
+    PROJECT_ROOT / "results" / "predictions" / "exp01" / "single"
 )
 
 MODEL_NAMES = (

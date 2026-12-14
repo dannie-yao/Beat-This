@@ -89,7 +89,7 @@ def main():
         root /= f"smoke_{args.limit}"
     if device == "cpu":
         root /= "cpu_fp32"
-    metrics, preds = root / "metrics", root / "predictions"
+    metrics, preds = root / "metrics/exp01", root / "predictions/exp01"
     for folder in (metrics, preds):
         folder.mkdir(parents=True, exist_ok=True)
     files = (DATA / "annotations/gtzan/annotations/beats").glob("*.beats")

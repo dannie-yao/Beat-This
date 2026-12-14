@@ -8,7 +8,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2] / "results"
 OUT = ROOT / "figures"
-OUT.mkdir(exist_ok=True)
+
 INK, BLUE, ORANGE = "#152c44", "#136b87", "#c45320"
 plt.rcParams.update({"font.family":["Microsoft YaHei", "DejaVu Sans"],
                      "text.color":INK, "xtick.color":INK, "ytick.color":INK,
@@ -30,12 +30,14 @@ def canvas(title, sub, n):
 
 def save(fig, name, note):
     fig.text(.055,.055,note,fontsize=11,color="#486174")
-    fig.savefig(OUT/(name+".png"),dpi=180)
+    path = OUT / (name + ".png")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(path, dpi=180)
     plt.close(fig)
 
 
 def scores():
-    df = pd.read_csv(ROOT/"metrics/reproduction_summary.csv").set_index("family").loc[["final","small"]]*100
+    df = pd.read_csv(ROOT/"metrics/exp01/reproduction_summary.csv").set_index("family").loc[["final","small"]]*100
     fig, axes = canvas("GTZAN 复现结果与论文对照", "993 首曲目   /   每种模型 3 组权重   /   F1 均值与标准差（%）",2)
     for ax,key,title,ref in zip(axes,["beat","downbeat"],["节拍 Beat","小节首拍 Downbeat"],
                               [[(89.1,.3),(88.8,.2)],[(78.3,.4),(77.2,.2)]]):
@@ -50,12 +52,12 @@ def scores():
                 text=f"{v:.2f} ± {s:.2f}" if i else f"{v:.1f} ± {s:.1f}"
                 ax.text(xx,v+3,text,ha="center",fontsize=10)
     fig.legend(*axes[0].get_legend_handles_labels(),loc="upper right",bbox_to_anchor=(.965,.93),ncol=2,frameon=False)
-    save(fig,"exp01_reproduction","来源  Beat This! 论文 Table 2 与本次实测   |   误差棒表示三组权重的总体标准差，按论文精度保留一位小数后四项结果一致。")
+    save(fig,"exp01/reproduction","来源  Beat This! 论文 Table 2 与本次实测   |   误差棒表示三组权重的总体标准差，按论文精度保留一位小数后四项结果一致。")
 
 
 def cost():
-    df=pd.read_csv(ROOT/"metrics/benchmark_summary.csv").set_index("family").loc[["final","small"]]
-    raw=pd.read_csv(ROOT/"metrics/benchmark_raw.csv")
+    df=pd.read_csv(ROOT/"metrics/exp03/benchmark_summary.csv").set_index("family").loc[["final","small"]]
+    raw=pd.read_csv(ROOT/"metrics/exp03/benchmark_raw.csv")
     fig,axes=canvas("轻量化对模型大小和推理耗时的影响","RTX 4060 Laptop GPU   /   同一段 30 秒频谱   /   每组预热 5 次，计时 10 次",4)
     for ax,key,title in zip(axes,["params","file_mb","peak_mib","mean_ms"],
                             ["参数量（百万）","权重文件（MB）","峰值显存（MiB）","推理时间（ms）"]):
@@ -76,7 +78,7 @@ def cost():
                 ax.bar(i,v,.57,color=c)
                 y=v
             ax.text(i,y+.04*top,f"{v:.2f}",ha="center",weight="bold")
-    save(fig,"exp03_benchmark","散点为单次计时，横线为均值。计时包含模型前向和后处理，排除文件读取、权重加载和输入传输。显存为 PyTorch 分配峰值。")
+    save(fig,"exp03/benchmark","散点为单次计时，横线为均值。计时包含模型前向和后处理，排除文件读取、权重加载和输入传输。显存为 PyTorch 分配峰值。")
 
 
 if __name__ == "__main__":

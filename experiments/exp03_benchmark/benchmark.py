@@ -11,7 +11,7 @@ from beat_this.inference import Spect2Frames
 from beat_this.model.postprocessor import Postprocessor
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "results/metrics"
+OUT = ROOT / "results/metrics/exp03"
 TRACK = "gtzan_blues_00000"
 ORDER = ("final0", "small0", "small1", "final1", "final2", "small2")
 

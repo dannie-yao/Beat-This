@@ -6,14 +6,14 @@
 
 **研究问题**　轻量模型能否在减少运行开销的同时，保留普通节拍和小节首拍的检测能力？
 
-**核心结论**　六组权重共 5958 条逐曲记录。以百分数保留一位小数，四项 F1 的均值与标准差均与[论文 Table 2，第 6 页](https://arxiv.org/pdf/2407.21658#page=6)一致。Small 的节拍 F1 比 Final 低 0.29 个百分点，首拍 F1 低 1.11 个百分点。权重文件缩小约 89.6%，本次平均耗时缩短 6.7%。[实验一 PPT 图](../results/figures/exp01_reproduction.png)
+**核心结论**　六组权重共 5958 条逐曲记录。以百分数保留一位小数，四项 F1 的均值与标准差均与[论文 Table 2，第 6 页](https://arxiv.org/pdf/2407.21658#page=6)一致。Small 的节拍 F1 比 Final 低 0.29 个百分点，首拍 F1 低 1.11 个百分点。权重文件缩小约 89.6%，本次平均耗时缩短 6.7%。[实验一 PPT 图](../results/figures/exp01/reproduction.png)
 
 | 模型 | 复现节拍 F1（%） | 论文节拍 F1（%） | 复现首拍 F1（%） | 论文首拍 F1（%） |
 |---|---:|---:|---:|---:|
 | Final | 89.123 ± 0.337 | 89.1 ± 0.3 | 78.278 ± 0.418 | 78.3 ± 0.4 |
 | Small | 88.834 ± 0.164 | 88.8 ± 0.2 | 77.169 ± 0.236 | 77.2 ± 0.2 |
 
-[每组权重的平均分](../results/metrics/model_metrics.csv) · [三组权重汇总](../results/metrics/reproduction_summary.csv)。在 RTX 4060 Laptop GPU 上使用 16 位混合精度评测。已用 mir_eval 从预测文件和标注复算全部 11916 个 F1，误差均不超过 1e-10。B 的独立算法核验另行记录。
+[每组权重的平均分](../results/metrics/exp01/model_metrics.csv) · [三组权重汇总](../results/metrics/exp01/reproduction_summary.csv)。在 RTX 4060 Laptop GPU 上使用 16 位混合精度评测。已用 mir_eval 从预测文件和标注复算全部 11916 个 F1，误差均不超过 1e-10。B 的独立算法核验另行记录。
 
 ### 约 45 秒讲稿
 
@@ -38,7 +38,7 @@
 
 **为什么终端打印的数量更大？**　整首歌有 63 个参考节拍、16 个参考首拍。两组权重均预测了 63 个节拍，分别预测了 31 和 23 个首拍。JSON 保留整曲，评分前才裁剪预测和标注。整曲计数不能直接代入上表。
 
-**证据**　[final0 单曲 JSON](../results/predictions/single/gtzan_blues_00000_final0.json) · [small0 单曲 JSON](../results/predictions/single/gtzan_blues_00000_small0.json) · [单曲脚本](../experiments/exp01_reproduction/test_single.py)
+**证据**　[final0 单曲 JSON](../results/predictions/exp01/single/gtzan_blues_00000_final0.json) · [small0 单曲 JSON](../results/predictions/exp01/single/gtzan_blues_00000_small0.json) · [单曲脚本](../experiments/exp01_reproduction/test_single.py)
 
 已用 `mir_eval.util.match_events` 从两份 JSON 的原始时间点复算，四项 F1 与导出值一致。这次复算与官方评分使用同一评价库，B 自编匹配算法的独立核验仍需单独记录。
 
@@ -117,8 +117,8 @@ python -m experiments.exp01_reproduction.test_single --model small0 --track gtza
 
 在项目根目录运行 `python -m experiments.exp01_reproduction.run_all`。程序检查已有的逐曲 CSV 与 NPZ 后跳过完整组。仅想检查第一首时加 `--limit 1`，输出独立保存到 `results/smoke_1/`，不要将该目录的汇总表当成正式结果。见[批量评测程序](../experiments/exp01_reproduction/run_all.py)。
 
-- [曲目清单](../results/metrics/valid_tracks.csv)和[逐曲指标](../results/metrics/per_track_metrics.csv)通过 track_id 对齐。分值范围为 0～1。
-- 预测按权重保存为 `results/predictions/<model>.npz`。例如用 `z = np.load("results/predictions/final0.npz")` 打开后，`z["gtzan_blues_00000/beats"]` 和 `z["gtzan_blues_00000/downbeats"]` 分别是整曲节拍和首拍秒数。每个文件 1986 个数组。此格式是本项目自定义的，NPZ 文件被 Git 忽略，需另外交接。
+- [曲目清单](../results/metrics/exp01/valid_tracks.csv)和[逐曲指标](../results/metrics/exp01/per_track_metrics.csv)通过 track_id 对齐。分值范围为 0～1。
+- 预测按权重保存为 `results/predictions/exp01/<model>.npz`。例如用 `z = np.load("results/predictions/exp01/final0.npz")` 打开后，`z["gtzan_blues_00000/beats"]` 和 `z["gtzan_blues_00000/downbeats"]` 分别是整曲节拍和首拍秒数。每个文件 1986 个数组。此格式是本项目自定义的，六个 NPZ 文件随仓库一起交接。
 - B 独立核验时，先按官方频谱长度筛选人工标注，保留 `0 <= t < 帧数 / 50`。例如 gtzan_reggae_00002 的频谱上界是 30.02 秒，原始标注的 30.117 秒必须排除。随后对预测与标注都保留 `t >= 5`，再按 ±0.07 秒匹配。
 - 实验二先按曲目、模型类型对三组 F1 取平均，再算 Final 减 Small。画时间轴时用具体权重的完整事件序列，不能把不同权重的时间点按下标平均。
 
@@ -138,7 +138,7 @@ python -m experiments.exp01_reproduction.test_single --model small0 --track gtza
 
 **为什么参数少了近九成，时间没有同比下降？**　端到端计时包含后处理和设备同步，运行时间还受硬件利用率影响。没有分阶段性能分析，不能断定某一环节是瓶颈。这里只测了一段频谱，不能推断完整音频文件处理耗时。
 
-[实验三 PPT 图](../results/figures/exp03_benchmark.png) · [测速代码](../experiments/exp03_benchmark/benchmark.py) · [计时配置](../results/metrics/benchmark_config.json) · [60 次原始记录](../results/metrics/benchmark_raw.csv) · [每组权重结果](../results/metrics/benchmark_models.csv) · [架构汇总](../results/metrics/benchmark_summary.csv)
+[实验三 PPT 图](../results/figures/exp03/benchmark.png) · [测速代码](../experiments/exp03_benchmark/benchmark.py) · [计时配置](../results/metrics/exp03/benchmark_config.json) · [60 次原始记录](../results/metrics/exp03/benchmark_raw.csv) · [每组权重结果](../results/metrics/exp03/benchmark_models.csv) · [架构汇总](../results/metrics/exp03/benchmark_summary.csv)
 
 复现命令为 `python -m experiments.exp03_benchmark.benchmark`，重新生成两张图用 `python -m experiments.exp01_reproduction.plot_results`。运行会覆盖同名文件。
 

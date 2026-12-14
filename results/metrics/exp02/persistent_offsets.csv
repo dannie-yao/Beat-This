@@ -1,0 +1,6 @@
+﻿case_id,track_id,model,position,first_bar,last_bar,length,start_s,end_s
+A1,gtzan_hiphop_00006,small1,3,1,9,9,7.121,28.745
+A2,gtzan_reggae_00051,small1,3,5,12,8,13.292,28.298
+A2,gtzan_reggae_00051,small2,3,1,12,12,5.789,28.298
+A3,gtzan_reggae_00075,small1,3,1,11,11,6.122,24.309
+A3,gtzan_reggae_00075,small2,3,6,10,5,14.4,22.672

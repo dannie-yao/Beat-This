@@ -33,12 +33,13 @@ datasets/
 *.npz
 
 # Keep experiment prediction results
-!results/predictions/*.npz
+!results/predictions/exp01/*.npz
 
 # Archives
 *.zip
 *.rar
 *.7z
+*.pdf
 
 # Temporary files
 *.log
