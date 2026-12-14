@@ -32,6 +32,9 @@ datasets/
 *.npy
 *.npz
 
+# Keep experiment prediction results
+!results/predictions/*.npz
+
 # Archives
 *.zip
 *.rar
@@ -47,3 +50,6 @@ Thumbs.db
 wandb/
 lightning_logs/
 .ipynb_checkpoints/
+
+# Model cache
+weights/

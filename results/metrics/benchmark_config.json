@@ -1,0 +1,23 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "track": "gtzan_blues_00000",
+  "frames": [
+    0,
+    1500
+  ],
+  "fps": 50,
+  "precision": "CUDA AMP FP16",
+  "warmup": 5,
+  "trials": 10,
+  "order": [
+    "final0",
+    "small0",
+    "small1",
+    "final1",
+    "final2",
+    "small2"
+  ],
+  "scope": "GPU-resident spectrogram to CPU events, minimal postprocessing"
+}

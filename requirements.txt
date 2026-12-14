@@ -1,11 +1,11 @@
 ﻿-e ./official
-numpy
+numpy==1.26.4
 scipy
-pandas
+pandas==2.2.3
 matplotlib
 seaborn
 librosa
 soundfile
 tqdm
 pytorch-lightning
-mir_eval @ https://github.com/mir-evaluation/mir_eval/archive/main.zip
+mir_eval==0.8.2
