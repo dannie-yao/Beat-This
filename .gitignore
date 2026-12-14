@@ -1,0 +1,49 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Environment
+.venv/
+venv/
+env/
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# Datasets
+data/
+datasets/
+*.wav
+*.mp3
+*.flac
+*.ogg
+
+# Model weights
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# Large arrays
+*.npy
+*.npz
+
+# Archives
+*.zip
+*.rar
+*.7z
+
+# Temporary files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Training logs
+wandb/
+lightning_logs/
+.ipynb_checkpoints/
