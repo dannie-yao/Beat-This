@@ -1,6 +1,6 @@
 # Beat This! 复现项目｜A 的答辩交接文档
 
-更新于 2026-12-14 · A 负责模型复现与运行开销 · 实验一、三已完成
+更新于 2026-12-15 · A 负责模型复现与运行开销 · 实验一至三均已完成。[共用实验资料与来源](实验资料索引.md)
 
 ## 1. 答辩前先看这一页
 
@@ -40,7 +40,7 @@
 
 **证据**　[final0 单曲 JSON](../results/predictions/exp01/single/gtzan_blues_00000_final0.json) · [small0 单曲 JSON](../results/predictions/exp01/single/gtzan_blues_00000_small0.json) · [单曲脚本](../experiments/exp01_reproduction/test_single.py)
 
-已用 `mir_eval.util.match_events` 从两份 JSON 的原始时间点复算，四项 F1 与导出值一致。这次复算与官方评分使用同一评价库，B 自编匹配算法的独立核验仍需单独记录。
+已用 `mir_eval.util.match_events` 从两份 JSON 的原始时间点复算，四项 F1 与导出值一致。另用 B 的独立算法复核全量结果，见[分组误差表](../results/metrics/exp02/f1_verification.csv)。
 
 ## 3. 实验方法与分工
 
@@ -146,9 +146,9 @@ python -m experiments.exp01_reproduction.test_single --model small0 --track gtza
 
 | 阶段 | 完成后补充的内容 | 当前状态 |
 |---|---|---|
-| 实验一 | 补充 B 的独立核验 | 全量评测、论文对照和 PPT 图已完成 |
-| 实验二交接 | B 的差值散点图、六首案例、首拍偏移证据及样例图路径 | [数据包](../results/BeatThis_B_exp02.zip)已校验，未发送 |
+| 实验一 | B 的匹配算法已全量复算 11916 项 F1 | 全量评测、论文对照和配图已完成 |
+| 实验二交接 | [差值散点图、六首案例与错位证据](B答辩交接文档.md) | 已完成 |
 | 实验三 | 更多设备和曲目可作为扩展验证 | 本次已完成 |
-| 扩展实验 | 频段消融和 DSP 校正的设置、对照结果、适用条件与局限 | 待验证 |
+| 扩展实验 | [自主特征对照](../results/metrics/exp04/feature_check.csv)已通过 | 频段消融和 DSP 校正尚无结果 |
 
 每次更新先修订第 1 节讲稿和进度，再补充实验条件、结果表、证据链接、可支持的结论及追问。保留单曲样例，避免把单曲数字替换成全量均值后丢失案例依据。

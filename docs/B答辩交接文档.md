@@ -1,5 +1,7 @@
 # Beat This! 实验二｜B 答辩交接文档
 
+2026-12-15 补充 · [共用资料与图表索引](实验资料索引.md)。原案例脚本的 72 项核验仍保留。B 的一一匹配函数已移至 [evaluation.py](../src/dsp/evaluation.py)，新增[全量核验脚本](../experiments/exp02_error_analysis/verify_f1.py)。在项目根目录运行 `python -m experiments.exp02_error_analysis.verify_f1`，993 首 × 6 权重 × 2 项共 11916 项均与实验一一致，最大绝对差约 2.22×10⁻¹⁶。见[核验表](../results/metrics/exp02/f1_verification.csv)。这一步只核对计分，不重新推理。
+
 更新于 2026-12-14 · 实验二五个阶段已完成 · 逐小节分析限于六首案例
 
 ## 1. 答辩先讲这一页

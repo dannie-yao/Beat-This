@@ -54,3 +54,4 @@ lightning_logs/
 
 # Model cache
 weights/
+/results/smoke_*/

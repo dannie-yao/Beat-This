@@ -10,26 +10,16 @@ import numpy as np
 from matplotlib.lines import Line2D
 
 ROOT = Path(__file__).resolve().parents[2]
+if not __package__:
+    import sys
+    sys.path.insert(0, str(ROOT))
+from src.dsp.evaluation import match, START, TOL
 DATA = ROOT / "official" / "data"
 RESULTS = ROOT / "results"
 OUT = RESULTS / "figures" / "exp02" / "cases"
 MODELS = ("final0", "final1", "final2", "small0", "small1", "small2")
-FPS, START, TOL = 50, 5, .070
+FPS = 50
 INK, BLUE, ORANGE, RED, MUTED = "#152c44", "#116783", "#bd521d", "#c12046", "#486174"
-
-
-def match(reference, prediction):
-    """有序序列从左到右匹配最早可用事件，最大化一一匹配数。"""
-    hit = np.zeros(len(prediction), dtype=bool)
-    i = 0
-    for j, t in enumerate(prediction):
-        # 与 mir_eval 一致，直接比较窗口端点，避免恰好 70 ms 时相减舍入。
-        while i < len(reference) and reference[i] < t - TOL:
-            i += 1
-        if i < len(reference) and reference[i] <= t + TOL:
-            hit[j] = True
-            i += 1
-    return hit, 2 * hit.sum() / max(1, len(reference) + len(prediction))
 
 
 def load_case(row, specs, archives):
