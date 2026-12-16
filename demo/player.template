@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beat This! · 节拍与首拍对照</title>
+<style>
+*{box-sizing:border-box}body{background:#050b15;color:#eef6ff;font:16px "Microsoft YaHei",sans-serif;min-height:100vh;margin:0;display:grid;place-items:center}
+main{width:min(96vw,158vh,1600px);padding-block:12px}
+video{width:100%;display:block;background:#091120;border-radius:16px;aspect-ratio:16/9}
+nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
+button,select{background:#16263b;color:inherit;border:1px solid #32455f;border-radius:9px;padding:10px 15px;font:inherit;cursor:pointer}
+button:hover,select:hover{border-color:#64e3c6}button:first-child,button[aria-pressed=true]{color:#081a25;background:#56e6c0;font-weight:700}
+span{color:#aabcd3;font-size:14px}#rate{margin-left:auto}video:fullscreen{border-radius:0}
+</style>
+<main>
+<video controls playsinline preload="auto" aria-label="人工标注、主模型和轻量模型的同步节拍对照" src="data:video/mp4;base64,@VIDEO@"></video>
+<nav>
+<button id="restart">从头播放</button>
+<button data-frame="49">定格 · 人工首拍</button>
+<button data-frame="106">定格 · 轻量模型首拍</button>
+<button id="repeat" aria-pressed="false">循环播放</button>
+<select id="rate" aria-label="播放速度"><option value="1">正常速度</option><option value=".75">0.75 倍速</option><option value=".5">0.5 倍速</option></select>
+<button id="full">全屏</button>
+</nav>
+<span>绿色与蓝色对齐时，留意橙色光环出现在哪一拍。画面显示原曲时间，播放器从 0 秒开始。</span>
+</main>
+<script>
+const v=document.querySelector('video'), q=s=>document.querySelector(s);
+q('#restart').onclick=()=>{v.currentTime=0;v.play()};
+q('#repeat').onclick=e=>{v.loop=!v.loop;e.currentTarget.setAttribute('aria-pressed',String(v.loop))};
+q('#rate').onchange=e=>v.playbackRate=Number(e.target.value);
+q('#full').onclick=()=>v.requestFullscreen();
+document.querySelectorAll('[data-frame]').forEach(b=>b.onclick=()=>{
+  v.pause();v.currentTime=(Number(b.dataset.frame)+.25)/60;
+});
+</script>
+</html>

@@ -1,0 +1,8 @@
+﻿track_id,group,label,frames,kept_channels,masked_channels,kept_max_abs_diff,masked_nonzero
+gtzan_reggae_00051,G0,完整频谱,1501,128,0,0.0,0
+gtzan_reggae_00051,G1,仅低频,1501,6,122,0.0,0
+gtzan_reggae_00051,G2,仅中频,1501,58,70,0.0,0
+gtzan_reggae_00051,G3,仅高频,1501,64,64,0.0,0
+gtzan_reggae_00051,G4,去低频,1501,122,6,0.0,0
+gtzan_reggae_00051,G5,去中频,1501,70,58,0.0,0
+gtzan_reggae_00051,G6,去高频,1501,64,64,0.0,0

@@ -32,10 +32,16 @@ datasets/
 *.npy
 *.npz
 
+# Keep experiment prediction results
+!results/predictions/exp01/*.npz
+!results/predictions/exp04/*.npz
+!results/predictions/exp05/*.npz
+
 # Archives
 *.zip
 *.rar
 *.7z
+*.pdf
 
 # Temporary files
 *.log
@@ -47,3 +53,7 @@ Thumbs.db
 wandb/
 lightning_logs/
 .ipynb_checkpoints/
+
+# Model cache
+weights/
+/results/smoke_*/

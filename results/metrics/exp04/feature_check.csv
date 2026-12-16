@@ -1,0 +1,4 @@
+source,samples,frames,bins,mae,max_abs
+silence,22050,51,128,0.0,0.0
+440Hz,22050,51,128,3.396611e-05,0.0006644875
+It Don't Mean A Thing - Kings of Swing.mp3,661500,1501,128,2.0079508e-06,6.389618e-05
