@@ -34,6 +34,7 @@ datasets/
 
 # Keep experiment prediction results
 !results/predictions/exp01/*.npz
+!results/predictions/exp04/*.npz
 !results/predictions/exp05/*.npz
 
 # Archives
